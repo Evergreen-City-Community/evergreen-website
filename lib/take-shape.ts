@@ -1,6 +1,6 @@
 // ECC's theme for 2027. Everything the Home section says lives here.
 
-/** Unset: appears by itself on 1 January 2027 (India time). "on" shows it now, "off" keeps it hidden. */
+/** Unset: previews show it; the live site waits for 1 January 2027 (India time). "on" shows it now, "off" keeps it hidden. */
 const SWITCH = process.env.NEXT_PUBLIC_TAKE_SHAPE;
 const OPENS = Date.parse("2027-01-01T00:00:00+05:30");
 const CLOSES = Date.parse("2028-01-01T00:00:00+05:30");
@@ -8,6 +8,7 @@ const CLOSES = Date.parse("2028-01-01T00:00:00+05:30");
 export function takeShapeLive(now: number): boolean {
   if (SWITCH === "on") return true;
   if (SWITCH === "off") return false;
+  if (process.env.TAKE_SHAPE_PREVIEW === "1") return true;
   return now >= OPENS && now < CLOSES;
 }
 
