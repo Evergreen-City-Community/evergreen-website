@@ -153,8 +153,8 @@ function Mason() {
   return (
     <section ref={ref} className="ts-clay" data-done={done ? "" : undefined} aria-labelledby="ts-title">
       <picture>
-        <source media="(max-aspect-ratio: 1/1)" srcSet="/images/take-shape/clay-tall.jpg" />
-        <img className="ts-texture" src="/images/take-shape/clay-wide.jpg" alt="" loading="lazy" />
+        <source media="(max-aspect-ratio: 1/1)" srcSet="/images/take-shape/sweep-tall.jpg" />
+        <img className="ts-texture" src="/images/take-shape/sweep-wide.jpg" alt="" loading="lazy" />
       </picture>
       <div className="ts-art" dangerouslySetInnerHTML={ART} />
       <div className="ts-caption">
@@ -265,6 +265,10 @@ function Question() {
 
   return (
     <section className="ts-ask">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcSet="/images/take-shape/ask-tall.jpg" />
+        <img className="ts-texture" src="/images/take-shape/ask-wide.jpg" alt="" loading="lazy" />
+      </picture>
       <div className="ts-wrap">
         <h2>Where is Jesus taking shape in the way I live?</h2>
         <label htmlFor="ts-living">Write it down</label>

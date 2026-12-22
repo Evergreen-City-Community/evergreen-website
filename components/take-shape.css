@@ -37,7 +37,12 @@
 @keyframes ts-spark { 0%, 10% { opacity: 1; } 30%, 80% { opacity: 0; } 84%, 100% { opacity: 1; } }
 
 /* the year, quarter by quarter */
-.ts-year { background: var(--clay-off); color: var(--clay-char); padding: clamp(56px, 9vw, 120px) 6vw; }
+/* the sweep hands over to the pale ground on a soft curve, and takes it back on another */
+.ts-year { --curve: clamp(110px, 17vw, 250px); position: relative; background: var(--clay-off); color: var(--clay-char); padding: calc(var(--curve) + 24px) 6vw; }
+.ts-year::before, .ts-year::after { content: ""; position: absolute; left: 0; right: 0; height: var(--curve); background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
+.ts-year::before { top: -1px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-200' y='-200' width='1400' height='600' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3Cpath filter='url%28%23b%29' fill='%23A94D2B' d='M-100 -100H1100V30L1000 30C680 80 330 190 0 160L-100 150Z'/%3E%3C/svg%3E"); }
+.ts-year::after { bottom: -1px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-200' y='-200' width='1400' height='600' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3Cpath filter='url%28%23b%29' fill='%23A94D2B' d='M-100 300H1100V150L1000 150C670 180 330 40 0 55L-100 60Z'/%3E%3C/svg%3E"); }
+.ts-year .ts-wrap { position: relative; }
 .ts-wrap { max-width: 980px; margin: 0 auto; }
 .ts-quarters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 26px 0 40px; }
 .ts-quarters button { font: inherit; color: inherit; background: none; border: 0; border-top: 3px solid #d3cbbd; padding: 14px 0 0; text-align: left; cursor: pointer; }
@@ -56,7 +61,8 @@
 .ts-btn--light { margin-top: 26px; background: var(--clay-off); border-color: var(--clay-off); color: var(--terra); }
 
 /* the question */
-.ts-ask { background: var(--terra); padding: clamp(64px, 10vw, 130px) 6vw; }
+.ts-ask { position: relative; overflow: hidden; background: var(--terra); padding: clamp(40px, 6vw, 90px) 6vw clamp(64px, 10vw, 130px); }
+.ts-ask .ts-wrap { position: relative; }
 .ts-ask h2 { text-wrap: balance; max-width: 14em; font-size: clamp(34px, 5vw, 64px); letter-spacing: -0.03em; line-height: 1.08; }
 .ts-ask label { display: block; margin: 34px 0 10px; font-size: 18px; font-weight: 700; }
 .ts-ask textarea { width: 100%; min-height: 96px; padding: 16px; border: 0; border-radius: 12px; background: var(--clay-off); color: var(--clay-char); font: inherit; font-size: 17px; resize: vertical; }
