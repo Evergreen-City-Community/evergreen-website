@@ -16,6 +16,8 @@
 .ts-clay[data-done] .ts-again { pointer-events: auto; }
 
 /* stone lettering and the mason */
+.ts-art .ts-stone { transition: opacity 0.6s; }
+.ts-art .ts-stone[data-reset] { opacity: 0; }
 .ts-face { fill: var(--clay-off); fill-rule: evenodd; filter: drop-shadow(5px 8px 0 rgba(60, 22, 8, 0.45)); }
 .ts-rough { fill: #dcd3c3; stroke: #dcd3c3; stroke-width: 38; stroke-linejoin: round; }
 .ts-plug { fill: #dcd3c3; stroke: #dcd3c3; stroke-width: 3; }
@@ -80,5 +82,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ts-swing, .ts-sparks { animation: none; }
+  .ts-again { display: none; }
   .ts-sparks { opacity: 0; }
 }

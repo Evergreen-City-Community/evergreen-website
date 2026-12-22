@@ -33,9 +33,9 @@ export default function TakeShape() {
   );
 }
 
-/** Plays the chiselling once when the section is seen; returns a replay. */
+/** Loops the chiselling while the section is on screen; returns a pause/play switch. */
 function useMason(ref: React.RefObject<HTMLElement | null>, onDone: (done: boolean) => void) {
-  const replay = useRef<() => void>(() => {});
+  const control = useRef<(paused: boolean) => void>(() => {});
 
   useEffect(() => {
     const section = ref.current;
@@ -53,6 +53,10 @@ function useMason(ref: React.RefObject<HTMLElement | null>, onDone: (done: boole
     const tall = () => window.innerWidth < window.innerHeight;
     let now = 0;
     let frame = 0;
+    let wait: number | undefined;
+    let running = false;
+    let paused = false;
+    let visible = false;
     let view = full.slice();
 
     // p: 0 = rough blocks, 9 = every letter shaped
@@ -91,12 +95,28 @@ function useMason(ref: React.RefObject<HTMLElement | null>, onDone: (done: boole
       return [g.x + g.w / 2 + 90 - w / 2, g.base - 340 - h / 2, w, h];
     };
 
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(wait);
+      running = false;
+      art.removeAttribute("data-reset");
+    };
+
+    // Hold the finished word, fade it out, then start on the rough blocks again.
+    const again = () => {
+      wait = window.setTimeout(() => {
+        art.setAttribute("data-reset", "");
+        wait = window.setTimeout(play, 700);
+      }, 3500);
+    };
+
     const play = () => {
       cancelAnimationFrame(frame);
-      onDone(false);
+      running = true;
       view = full.slice();
       art.setAttribute("viewBox", view.join(" "));
       chisel(0);
+      art.removeAttribute("data-reset");
       let start: number | undefined;
       let last: number | undefined;
       const step = (time: number) => {
@@ -111,12 +131,27 @@ function useMason(ref: React.RefObject<HTMLElement | null>, onDone: (done: boole
         art.setAttribute("viewBox", view.join(" "));
         if (p >= LETTERS.length) onDone(true);
         if (p < LETTERS.length || view.some((v, n) => Math.abs(v - to[n]) > 1)) frame = requestAnimationFrame(step);
-        else art.setAttribute("viewBox", full.join(" "));
+        else {
+          art.setAttribute("viewBox", full.join(" "));
+          again();
+        }
       };
       frame = requestAnimationFrame(step);
     };
 
-    replay.current = play;
+    const finish = () => {
+      stop();
+      art.setAttribute("viewBox", full.join(" "));
+      chisel(LETTERS.length);
+      onDone(true);
+    };
+
+    control.current = (next) => {
+      paused = next;
+      if (paused) finish();
+      else if (visible) play();
+    };
+
     let observer: IntersectionObserver | undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       chisel(LETTERS.length);
@@ -125,30 +160,36 @@ function useMason(ref: React.RefObject<HTMLElement | null>, onDone: (done: boole
       chisel(0);
       observer = new IntersectionObserver(
         ([entry]) => {
-          if (!entry.isIntersecting) return;
-          observer?.disconnect();
-          play();
+          // start once most of it is on screen; rest only when it has gone completely
+          if (entry.intersectionRatio >= 0.6) {
+            visible = true;
+            if (!running && !paused) play();
+          } else if (!entry.isIntersecting) {
+            visible = false;
+            stop();
+          }
         },
-        { threshold: 0.6 }
+        { threshold: [0, 0.6] }
       );
       observer.observe(section);
     }
     const resize = () => chisel(now);
     window.addEventListener("resize", resize);
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
       observer?.disconnect();
       window.removeEventListener("resize", resize);
     };
   }, [ref, onDone]);
 
-  return useCallback(() => replay.current(), []);
+  return useCallback((paused: boolean) => control.current(paused), []);
 }
 
 function Mason() {
   const ref = useRef<HTMLElement>(null);
   const [done, setDone] = useState(false);
-  const replay = useMason(ref, setDone);
+  const [paused, setPaused] = useState(false);
+  const setMotion = useMason(ref, setDone);
 
   return (
     <section ref={ref} className="ts-clay" data-done={done ? "" : undefined} aria-labelledby="ts-title">
@@ -163,8 +204,15 @@ function Mason() {
           Christ formed in us.
         </h2>
         <p className="ts-ref">Galatians 4:19</p>
-        <button type="button" className="ts-again" onClick={replay}>
-          ↻ Watch again
+        <button
+          type="button"
+          className="ts-again"
+          onClick={() => {
+            setMotion(!paused);
+            setPaused(!paused);
+          }}
+        >
+          {paused ? "▶ Play" : "❚❚ Pause"}
         </button>
       </div>
     </section>
