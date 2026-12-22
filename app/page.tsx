@@ -10,6 +10,7 @@ import Nav from "@/components/Nav";
 import PhotoMarquee, { type Photo } from "@/components/PhotoMarquee";
 import NextSunday from "@/components/NextSunday";
 import SwipeButton from "@/components/SwipeButton";
+import TakeShape from "@/components/TakeShape";
 import Stories from "@/components/Stories";
 import TiltCard from "@/components/TiltCard";
 import WelcomeText from "@/components/WelcomeText";
@@ -109,6 +110,9 @@ export default function Home() {
             <WelcomeText />
           </Reveal>
         </section>
+
+        {/* 2027 theme: appears on 1 January (see lib/take-shape.ts). */}
+        <TakeShape />
 
         <section className="us">
           <Reveal as="div" className="us__head">
