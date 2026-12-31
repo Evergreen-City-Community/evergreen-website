@@ -8,7 +8,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/calendar", destination: "/calendar/index.html" },
       // /christmas is the guest view of the same page (flyer QR code).
-      { source: "/christmas", destination: "/calendar/index.html" }];
+      { source: "/christmas", destination: "/calendar/index.html" },
+      // /2027 is the Scripture Collection, a self-contained page in public/2027/.
+      { source: "/2027", destination: "/2027/index.html" }];
   },
 };
 
