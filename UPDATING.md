@@ -17,6 +17,7 @@ full checklist). Sections simply don't show until real content is added.
 | Next Steps form (/next) | `NEXT_STEPS.formUrl` in `lib/site.ts` | Paste the Google Form link; the page's button opens it. |
 | WhatsApp number | `LINKS.whatsapp` in `lib/site.ts` | Set to +91 96647 19827. Change it there and every WhatsApp button follows. |
 | Play / Fishers of Men games | `PLAY_ENABLED` in `lib/flags.ts` (env `NEXT_PUBLIC_PLAY_ENABLED=1`) | Off: hidden and kept out of search. On: Home section, footer link and The NET credit return. |
+| "Take Shape" 2027 theme (Home, after the welcome) | `lib/take-shape.ts` (env `NEXT_PUBLIC_TAKE_SHAPE=on` or `off`) | Appears by itself on 1 January 2027, India time. Words for each quarter are in the same file. |
 
 The QR code, slide and print card for /next are in `print/next-steps/`. They point at
 https://evergreencitycommunity.com/next, so that address must stay the same.

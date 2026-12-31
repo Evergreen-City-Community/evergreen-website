@@ -1,0 +1,87 @@
+/* Home: the 2027 theme. Terracotta stays inside this section; turquoise stays outside it. */
+.ts { align-self: stretch; --terra: #a94d2b; --clay-off: #f4efe4; --clay-char: #2b2928; --mason: #262321; color: var(--clay-off); }
+.ts h2, .ts h3, .ts h4, .ts p { margin: 0; }
+.ts-label { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+
+.ts-clay { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--terra); }
+.ts-texture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ts-art .ts-stone { position: absolute; left: 0; top: 10vh; width: 100%; height: 52vh; overflow: visible; }
+.ts-caption { position: absolute; left: 0; right: 0; bottom: 4vh; padding: 0 6vw; text-align: center; }
+.ts-title { font-size: clamp(34px, 4.4vw, 60px); letter-spacing: -0.02em; line-height: 1.1; margin: 14px 0 12px !important; }
+.ts-ref { font-size: 17px; }
+.ts-again { margin-top: 18px; padding: 8px; background: none; border: 0; font: inherit; font-size: 13px; color: rgba(244, 239, 228, 0.8); cursor: pointer; }
+.ts-title, .ts-ref, .ts-again { opacity: 0; transition: opacity 0.8s; }
+.ts-clay[data-done] :is(.ts-title, .ts-ref, .ts-again) { opacity: 1; }
+.ts-again { pointer-events: none; }
+.ts-clay[data-done] .ts-again { pointer-events: auto; }
+
+/* stone lettering and the mason */
+.ts-art .ts-stone { transition: opacity 0.6s; }
+.ts-art .ts-stone[data-reset] { opacity: 0; }
+.ts-face { fill: var(--clay-off); fill-rule: evenodd; filter: drop-shadow(5px 8px 0 rgba(60, 22, 8, 0.45)); }
+.ts-rough { fill: #dcd3c3; stroke: #dcd3c3; stroke-width: 38; stroke-linejoin: round; }
+.ts-plug { fill: #dcd3c3; stroke: #dcd3c3; stroke-width: 3; }
+.ts-ladder { stroke: #3b2317; stroke-width: 12; fill: none; stroke-linecap: round; }
+#ts-mason { transition: transform 0.45s cubic-bezier(0.45, 0, 0.25, 1); }
+.ts-man { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ts-man .ts-limb { stroke: var(--mason); stroke-width: 22; }
+.ts-man .ts-boot { stroke: var(--mason); stroke-width: 24; }
+.ts-man .ts-body { fill: var(--mason); stroke: var(--mason); stroke-width: 14; }
+.ts-man .ts-apron { fill: #8a6a4c; stroke: var(--mason); stroke-width: 6; }
+.ts-man .ts-head { fill: var(--mason); stroke: var(--clay-off); stroke-width: 5; }
+.ts-man .ts-cap { fill: #8a6a4c; stroke: var(--mason); stroke-width: 6; }
+.ts-man .ts-chisel { stroke: #9da3a6; stroke-width: 13; }
+.ts-man .ts-handle { stroke: #8a6a4c; stroke-width: 11; }
+.ts-man .ts-hammer { fill: #5b6064; stroke: var(--mason); stroke-width: 5; }
+.ts-swing { transform-origin: 152px 50px; animation: ts-tap 0.55s ease-in infinite; }
+.ts-sparks { stroke: var(--clay-off); stroke-width: 9; stroke-linecap: round; fill: none; animation: ts-spark 0.55s linear infinite; }
+@keyframes ts-tap { 0%, 100% { transform: rotate(0); } 55% { transform: rotate(-30deg); } 82% { transform: rotate(3deg); } }
+@keyframes ts-spark { 0%, 10% { opacity: 1; } 30%, 80% { opacity: 0; } 84%, 100% { opacity: 1; } }
+
+/* the year, quarter by quarter */
+/* the sweep hands over to the pale ground on a soft curve, and takes it back on another */
+.ts-year { --curve: clamp(110px, 17vw, 250px); position: relative; background: var(--clay-off); color: var(--clay-char); padding: calc(var(--curve) + 24px) 6vw; }
+.ts-year::before, .ts-year::after { content: ""; position: absolute; left: 0; right: 0; height: var(--curve); background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
+.ts-year::before { top: -1px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-200' y='-200' width='1400' height='600' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3Cpath filter='url%28%23b%29' fill='%23A94D2B' d='M-100 -100H1100V30L1000 30C680 80 330 190 0 160L-100 150Z'/%3E%3C/svg%3E"); }
+.ts-year::after { bottom: -1px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-200' y='-200' width='1400' height='600' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3Cpath filter='url%28%23b%29' fill='%23A94D2B' d='M-100 300H1100V150L1000 150C670 180 330 40 0 55L-100 60Z'/%3E%3C/svg%3E"); }
+.ts-year .ts-wrap { position: relative; }
+.ts-wrap { max-width: 980px; margin: 0 auto; }
+.ts-quarters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 26px 0 40px; }
+.ts-quarters button { font: inherit; color: inherit; background: none; border: 0; border-top: 3px solid #d3cbbd; padding: 14px 0 0; text-align: left; cursor: pointer; }
+.ts-quarters button[aria-pressed="true"] { border-color: var(--terra); }
+.ts-quarters svg { display: block; width: 34px; margin-bottom: 8px; fill: var(--terra); stroke: var(--terra); stroke-width: 12; }
+.ts-quarters button[data-later] svg { fill: none; stroke: #b9b0a1; }
+.ts-quarters strong { font-size: 18px; }
+.ts-quarters small { display: block; margin-top: 2px; font-size: 12px; color: #6d665f; }
+.ts-week { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+.ts-scripture { font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.035em; line-height: 1.02; margin-top: 8px !important; }
+.ts-week h4 { font-size: 26px; margin-bottom: 12px; }
+.ts-week p:not(.ts-label), .ts-later { font-size: 18px; line-height: 1.6; }
+.ts-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.ts-btn { display: inline-block; padding: 13px 22px; border: 2px solid var(--terra); border-radius: 99px; background: var(--terra); color: var(--clay-off); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ts-btn--ghost { background: transparent; color: var(--terra); }
+.ts-btn--light { margin-top: 26px; background: var(--clay-off); border-color: var(--clay-off); color: var(--terra); }
+
+/* the question */
+.ts-ask { position: relative; overflow: hidden; background: var(--terra); padding: clamp(40px, 6vw, 90px) 6vw clamp(64px, 10vw, 130px); }
+.ts-ask .ts-wrap { position: relative; }
+.ts-ask h2 { text-wrap: balance; max-width: 14em; font-size: clamp(34px, 5vw, 64px); letter-spacing: -0.03em; line-height: 1.08; }
+.ts-ask label { display: block; margin: 34px 0 10px; font-size: 18px; font-weight: 700; }
+.ts-ask textarea { width: 100%; min-height: 96px; padding: 16px; border: 0; border-radius: 12px; background: var(--clay-off); color: var(--clay-char); font: inherit; font-size: 17px; resize: vertical; }
+.ts-ask small { display: block; margin-top: 14px; font-size: 14px; }
+.ts :focus-visible { outline: 3px solid var(--clay-char); outline-offset: 3px; }
+.ts-clay :focus-visible { outline-color: var(--clay-off); }
+
+@media (max-width: 700px) {
+  .ts-week { grid-template-columns: 1fr; gap: 30px; }
+  .ts-quarters strong { font-size: 16px; }
+  .ts-quarters small { font-size: 11px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .ts-art .ts-stone { top: 12vh; height: 50vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-swing, .ts-sparks { animation: none; }
+  .ts-again { display: none; }
+  .ts-sparks { opacity: 0; }
+}

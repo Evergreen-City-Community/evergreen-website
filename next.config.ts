@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Lets lib/take-shape.ts show next year's theme on preview deployments only.
+  env: { TAKE_SHAPE_PREVIEW: process.env.VERCEL_ENV === "preview" ? "1" : "" },
   // /calendar is a self-contained page that lives in public/calendar/.
   async rewrites() {
     return [{ source: "/calendar", destination: "/calendar/index.html" },
