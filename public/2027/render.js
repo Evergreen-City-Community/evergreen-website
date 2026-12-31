@@ -113,12 +113,16 @@
   }
   const META = 23;
   const small = (col, align, a) => ({ font: SANS, weight: 700, track: .13, col, align, a });
+  // The church logo, from /images/logo.svg, drawn in the card's own ink. h is its height, y its top.
+  const LOGO = new Path2D('M 39.999 3.295 L 39.999 5.296 C 39.286 5.803 38.4 5.789 37.386 5.497 C 29.134 1.196 19.077 3.087 13.076 10.069 C 7.053 16.836 6.453 26.716 11.509 34.438 C 16.369 41.71 25.971 45.252 34.516 42.218 C 35.595 41.862 36.448 42.357 36.746 43.195 C 37.04 43.974 36.64 44.651 35.902 45.247 C 22.553 49.987 8.292 41.799 5.324 28.192 C 2.315 14.441 12.208 1.003 26.366 0.012 C 31.409 -0.095 36.132 0.475 40 3.295 Z M 29.219 51.308 L 23.63 51.308 C 10.874 48.754 0.969 38.686 0.035 25.341 C -0.172 19.966 0.489 14.968 3.152 10.387 C 3.754 9.549 4.822 9.481 5.651 9.888 C 6.439 10.303 6.697 11.246 6.229 12.343 C 2.423 19.972 2.712 29.116 7.515 36.553 C 11.6 42.969 18.977 47.554 27.241 47.757 C 28.379 47.436 29.201 48.047 29.821 48.911 C 30.341 49.623 29.608 50.505 29.219 51.308 Z M 13.353 17.638 C 12.265 19.525 12.199 21.578 11.994 23.646 C 11.849 24.406 11.242 24.876 10.654 24.914 C 9.887 24.862 9.374 24.196 9.182 23.286 C 9.226 16.837 12.653 10.878 17.588 7.637 C 23.409 3.773 30.399 3.43 36.456 6.377 C 37.623 7.077 37.933 8.193 37.254 9.331 C 32.49 17.706 22.64 21.303 13.356 17.638 Z M 34.332 8.648 C 27.392 5.589 18.828 7.988 14.518 14.98 C 21.887 17.918 30.042 15.246 34.332 8.648 Z');
+  function logo(x, px, y, h, col, a) { x.save(); x.shadowColor = 'transparent'; x.translate(px, y); x.scale(h / 51.308, h / 51.308); x.globalAlpha = a || 1; x.fillStyle = col; x.fill(LOGO); x.restore(); return h * 40 / 51.308; }
   // Foot line shared by all pieces: church, theme, year.
   function foot(x, F, col, a, mid) {
     const y = F.b;
-    if (F.wall && mid) { line(x, 'EVERGREEN CITY COMMUNITY', F.W / 2, y, 20, small(col, 'center', a)); line(x, 'A YEAR OF FORMATION  2027', F.W / 2, y + 32, 20, small(col, 'center', a)); return; }
-    line(x, 'EVERGREEN CITY COMMUNITY', F.x, y, 20, small(col, 'left', a));
-    F.wall ? line(x, 'A YEAR OF FORMATION  2027', F.x, y + 32, 20, small(col, 'left', a)) : line(x, 'A YEAR OF FORMATION  2027', F.r, y, 20, small(col, 'right', a));
+    if (F.wall && mid) { line(x, 'EVERGREEN CITY COMMUNITY', F.W / 2, y, 20, small(col, 'center', a)); line(x, 'A YEAR OF FORMATION  2027', F.W / 2, y + 32, 20, small(col, 'center', a)); logo(x, F.W / 2 - 23, y + 58, 60, col, .95); return; }
+    const lh = F.wall ? 56 : 42, off = logo(x, F.x, F.wall ? y - 20 : y - 29, lh, col, .95) + 14;
+    line(x, 'EVERGREEN CITY COMMUNITY', F.x + off, y, 20, small(col, 'left', a));
+    F.wall ? line(x, 'A YEAR OF FORMATION  2027', F.x + off, y + 32, 20, small(col, 'left', a)) : line(x, 'A YEAR OF FORMATION  2027', F.r, y, 20, small(col, 'right', a));
   }
   const split = ref => { const m = ref.match(/^(.*) (\d+):([\d-]+)$/); return { book: m[1], ch: m[2], v: m[3].replace('-', '–'), num: m[2] + ':' + m[3].replace('-', '–'), full: ref.replace(/(\d)-(\d)/, '$1–$2') }; };
   const caps = v => v.text.length <= 165;
@@ -214,7 +218,7 @@
 
   // 07 Material: pressed into linen.
   T.material = (x, v, k, F, R) => {
-    const [bg, ink] = [['#C6C6BF', '#6E604E'], ['#7F7667', '#EFEBE1'], ['#5E6156', '#DDDACB'], ['#E6E1D6', '#7A4A3A']][k];
+    const [bg, ink] = [['#C6C6BF', '#54483A'], ['#7F7667', '#EFEBE1'], ['#5E6156', '#DDDACB'], ['#E6E1D6', '#7A4A3A']][k];
     x.fillStyle = bg; x.fillRect(0, 0, F.W, F.H); texture(x, F.W, F.H, 'linen', .23);
     const g = x.createLinearGradient(0, 0, F.W, F.H); g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(0,0,0,.10)'); x.fillStyle = g; x.fillRect(0, 0, F.W, F.H);
     const mid = F.W / 2; x.shadowColor = k === 1 || k === 2 ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.55)'; x.shadowOffsetY = 2; x.shadowBlur = 1;
@@ -261,8 +265,8 @@
     const [W, H] = SIZE.card, c = canvas(W, H), x = c.getContext('2d'), [bg, ink] = [['#81786A', '#F1EDE3'], ['#2A2B28', '#E4E0D4'], ['#C9C9C1', '#5F5546']][k];
     x.fillStyle = bg; x.fillRect(0, 0, W, H); texture(x, W, H, 'linen', .24);
     const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'rgba(255,255,255,.1)'); g.addColorStop(1, 'rgba(0,0,0,.14)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    formation(x, W / 2, H * .455, 830, ink, 17);
-    line(x, 'EVERGREEN CITY COMMUNITY', W / 2, 128, 29, small(ink, 'center'));
+    formation(x, W / 2, H * .505, 800, ink, 17);
+    logo(x, W / 2 - 39, 84, 100, ink); line(x, 'EVERGREEN CITY COMMUNITY', W / 2, 236, 27, small(ink, 'center'));
     line(x, 'THE SCRIPTURE COLLECTION', 92, H - 128, 27, small(ink)); line(x, 'A YEAR OF FORMATION', 92, H - 86, 27, small(ink, 'left', .75));
     line(x, '2027', W - 92, H - 86, 92, { font: ANTON, weight: 400, col: ink, align: 'right' }); return c;
   }
