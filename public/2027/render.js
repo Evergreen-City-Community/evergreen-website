@@ -114,8 +114,9 @@
   const META = 23;
   const small = (col, align, a) => ({ font: SANS, weight: 700, track: .13, col, align, a });
   // Foot line shared by all pieces: church, theme, year.
-  function foot(x, F, col, a) {
+  function foot(x, F, col, a, mid) {
     const y = F.b;
+    if (F.wall && mid) { line(x, 'EVERGREEN CITY COMMUNITY', F.W / 2, y, 20, small(col, 'center', a)); line(x, 'A YEAR OF FORMATION  2027', F.W / 2, y + 32, 20, small(col, 'center', a)); return; }
     line(x, 'EVERGREEN CITY COMMUNITY', F.x, y, 20, small(col, 'left', a));
     F.wall ? line(x, 'A YEAR OF FORMATION  2027', F.x, y + 32, 20, small(col, 'left', a)) : line(x, 'A YEAR OF FORMATION  2027', F.r, y, 20, small(col, 'right', a));
   }
@@ -176,7 +177,7 @@
     const o = sans(v, F.w - (F.wall ? 0 : 60), F.h - 330, F.wall ? 62 : 72), r = fit(x, say(v), o), h = blockH(r, o), mid = F.W / 2;
     const y = F.wall ? F.y + 90 + (F.h - 330 - h) * .3 : F.y + 100 + (F.h - 290 - h) * .44;
     line(x, R.full.toUpperCase(), mid, y - 62, 29, small(ink, 'center')); block(x, r, o, mid, y, ink, 'center');
-    line(x, v.theme.toUpperCase(), mid, F.b - 74, META, small(ink, 'center')); foot(x, F, ink, .7);
+    line(x, v.theme.toUpperCase(), mid, F.b - 74, META, small(ink, 'center')); foot(x, F, ink, .8, true);
   };
 
   // 05 Numerical: chapter and verse as architecture.
@@ -220,7 +221,7 @@
     const o = { ...sans(v, F.w - (F.wall ? 40 : 190), F.h - 480, F.wall ? 50 : 50), lead: 1.3, track: .005 }; const r = fit(x, say(v), o), h = blockH(r, o), y = F.y + (F.wall ? 40 : 90) + (F.h - 480 - h) * (F.wall ? .3 : .42);
     block(x, r, o, mid, y, ink, 'center');
     const s = fitLine(x, R.full.toUpperCase(), F.w, F.wall ? 100 : 122, SANS, 600, -.03); line(x, R.full.toUpperCase(), mid, F.b - 190, s, { font: SANS, weight: 600, track: -.03, col: ink, align: 'center' });
-    line(x, v.theme.toUpperCase(), mid, F.b - 100, META, small(ink, 'center')); foot(x, F, ink, .8); x.shadowColor = 'transparent';
+    line(x, v.theme.toUpperCase(), mid, F.b - 100, META, small(ink, 'center')); foot(x, F, ink, .8, true); x.shadowColor = 'transparent';
   };
 
   // 08 Abstract: forms that open, rise and settle.
